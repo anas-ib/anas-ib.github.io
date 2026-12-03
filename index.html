@@ -2,173 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ibrahim Anas — Java Backend Developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibrahim Anas | Java Backend Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#ffffff;--fg:#0b0b0b;--mut:#6d6d6d;--line:rgba(0,0,0,.12);--grid:rgba(0,0,0,.055);
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+:root{--o:#1b3a8a;--o2:#4a7be8;--ink:#141414;--bg:#f7f7f4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#loader{position:fixed;inset:0;z-index:99;background:#0b1f4d;display:grid;place-items:center;transition:opacity 1.1s ease,filter 1.1s ease}
+#loader b{font:italic 700 clamp(48px,8vw,96px) 'DM Sans';color:#ffffffd9;letter-spacing:-3px}
+#loader.out{opacity:0;filter:blur(14px);pointer-events:none}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1100px,92%);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 24px;border-radius:999px;color:#fff;transition:background .3s,box-shadow .3s,color .3s}
+nav.stuck{background:#fffffff0;backdrop-filter:blur(12px);box-shadow:0 12px 34px #0002;color:var(--ink)}
+nav .logo{font:italic 700 26px 'DM Sans';letter-spacing:-1px}
+nav.stuck .logo{color:var(--o)}
+nav ul{display:flex;gap:34px;list-style:none;font-weight:500}
+.btn{display:inline-flex;align-items:center;padding:14px 28px;border-radius:14px;font-weight:700;background:linear-gradient(#4a7be8,#2a52b8);color:#fff;box-shadow:0 8px 24px #1b3a8a66}
+.btn.dark{background:#0a0f1fee;box-shadow:none}
+nav .btn{padding:11px 24px;border-radius:999px}
+.hero{position:relative;min-height:100vh;padding:0 6vw;display:flex;align-items:center;background:linear-gradient(#0a1a45,#1b3a8a 62%,#6f93e0);overflow:hidden}
+.mtn{position:absolute;left:0;bottom:0;width:100%;height:42vh;z-index:1}
+.mtn svg{width:100%;height:100%;display:block}
+.me{position:absolute;right:7vw;bottom:0;height:74vh;max-width:46vw;object-fit:contain;object-position:bottom;z-index:2;filter:drop-shadow(0 20px 40px #0006)}
+.hero .txt{position:relative;z-index:3;color:#fff;max-width:760px;padding-top:60px}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98}
+h1 small{display:block;font-size:clamp(28px,4.4vw,64px)}
+h1 span{display:block;font-size:clamp(54px,9.4vw,140px)}
+.hero p{max-width:520px;font-size:19px;margin:26px 0 34px;text-shadow:0 2px 12px #0005}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn{padding:16px 34px;border-radius:18px;line-height:1.2;background:linear-gradient(135deg,#ffffff47,#ffffff14);border:1px solid #ffffff5c;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff66,0 10px 30px #0a1a4566}
+.hero .btn,.hero .btn.dark{background:linear-gradient(135deg,#0a0f1f99,#0a0f1f4d);border-color:#ffffff29}
+section{padding:130px 6vw 0}
+.tag{color:#1b3a8a;font-weight:700;letter-spacing:.14em;font-size:14px;margin-bottom:14px}
+.proj{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;max-width:1100px;margin:0 auto 110px}
+.proj:nth-of-type(even) .media{order:2}
+.media{aspect-ratio:16/10;border-radius:30px;background:linear-gradient(135deg,#232327,#4a4a52);display:grid;place-items:center;color:#9a9aa3;font-size:15px;overflow:hidden}
+.proj h3{font-size:clamp(34px,4.4vw,54px);line-height:1.08;letter-spacing:-1.5px;margin-bottom:14px}
+.proj p{color:#444;max-width:460px}
+.proj .stack{margin-top:14px;font-weight:500;color:#1b3a8a;font-size:15px}
+.skills{text-align:center}
+h2{font-size:clamp(38px,6vw,76px);letter-spacing:-3px;line-height:1.05}
+h2 em{font-style:normal;color:var(--o)}
+.skills p{color:#444;margin:18px auto 56px;max-width:560px}
+.rows{display:grid;gap:26px;margin:0 -6vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.row{display:flex;gap:26px;width:max-content;animation:m 45s linear infinite}
+.row.r{animation-direction:reverse;animation-duration:55s}
+.tile{width:136px;height:136px;border-radius:30px;background:#fff;box-shadow:0 6px 24px #0000000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:500}
+.tile img{width:50px;height:50px}
+@keyframes m{to{transform:translateX(-50%)}}
+.end{position:relative;margin-top:60px;padding:150px 20px 360px;background:linear-gradient(var(--bg),#cfdcf5 45%,#14203f 100%)}
+.end .mtn{height:520px;z-index:0}
+.glass{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:40px 38px 30px;border-radius:34px;background:#f7f7f499;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid #ffffffaa;box-shadow:0 30px 80px #0003}
+.glass h2{font-size:clamp(34px,5vw,48px);letter-spacing:-1.5px;text-align:center;margin-bottom:22px}
+details{border-bottom:1px solid #0001;padding:16px 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";color:var(--o)}
+details[open] summary::after{content:"⌃"}
+details p{margin-top:10px;color:#333;font-size:15.5px}
+details a{color:#1b3a8a;font-weight:700;margin-right:16px}
+footer{background:#0a0f1f;color:#9a9199;text-align:center;padding:26px;font-size:14px}
+.exp{max-width:1100px;margin:0 auto}
+.exp h2{margin-bottom:46px}
+.xr{display:grid;grid-template-columns:230px 1fr;gap:30px;padding:30px 0;border-top:1px solid #0b1f4d22}
+.xr:last-child{border-bottom:1px solid #0b1f4d22}
+.xr time{font:500 13px/1.8 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#2f5fd0}
+.xr h3{font-size:22px;line-height:1.3;color:#0b1f4d}
+.xr h3 span{font-weight:400;color:#3d5280}
+.xl{border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+.xl:hover,.xl:focus-visible{color:#2f5fd0;border-color:#2f5fd0}
+.proj h3,summary,details a{transition:color .2s}
+.proj h3:hover,summary:hover,details a:hover{color:#2f5fd0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+summary::after{display:inline-block}
+.hero .btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s,background .25s,border-color .25s}
+.hero .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.hero .btn:hover,.hero .btn.dark:hover{transform:translateY(-3px);border-color:#ffffff8c;background:linear-gradient(135deg,#ffffff38,#ffffff14);box-shadow:inset 0 1px 0 #ffffff80,0 16px 40px #4a7be88c}
+.hero .btn:hover::before{transform:translateX(120%)}
+.hero .btn:active{transform:translateY(0)}
+.xr p{margin-top:8px;color:#3d5280;font-size:16px;max-width:760px}
+@media(max-width:820px){
+nav{top:10px;padding:8px 8px 8px 18px}nav ul{display:none}nav .btn{padding:9px 18px;font-size:15px}
+.hero{align-items:flex-start;min-height:max(100svh,860px);padding:96px 6vw 0}
+.hero .txt{padding-top:0}
+.hero .btn{padding:14px 26px}
+h1 small{font-size:26px}h1 span{font-size:clamp(46px,14vw,80px)}
+.hero p{font-size:16.5px;margin:18px 0 24px}
+.btn{padding:12px 22px}
+.me{height:430px;max-width:86vw;right:50%;transform:translateX(50%)}
+.mtn{height:30vh}
+section{padding-top:84px}
+.proj{grid-template-columns:1fr;gap:24px;margin-bottom:72px}
+.proj:nth-of-type(even) .media{order:0}
+.media{border-radius:22px}
+.xr{grid-template-columns:1fr;gap:6px;padding:24px 0}.xr h3{font-size:19px}
+h2{letter-spacing:-1.5px}
+.rows,.row{gap:18px}
+.tile{width:104px;height:104px;border-radius:24px;font-size:12px}.tile img{width:40px;height:40px}
+.end{padding:90px 16px 260px}.end .mtn{height:380px}
+.glass{padding:28px 22px 18px;border-radius:28px}
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#000;--fg:#f1f1f1;--mut:#8b8b8b;--line:rgba(255,255,255,.16);--grid:rgba(255,255,255,.07);color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#000;--fg:#f1f1f1;--mut:#8b8b8b;--line:rgba(255,255,255,.16);--grid:rgba(255,255,255,.07);color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:16px 16px;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 100%);
-  mask-image:radial-gradient(ellipse at center,#000 40%,transparent 100%);
-}
-main,header,footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding-left:clamp(22px,5vw,48px);padding-right:clamp(22px,5vw,48px)}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.btn{display:inline-block;font:400 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);background:transparent;border:1px solid var(--fg);padding:14px 22px;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
-.btn:hover,.btn:focus-visible{background:var(--fg);color:var(--bg);outline:none}
-.btn.sm{padding:10px 14px;font-size:11px}
-.hero{padding:clamp(90px,16vw,170px) 0 clamp(70px,11vw,120px)}
-.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin:0 0 28px}
-h1{font:400 clamp(3.2rem,10vw,7rem)/.98 var(--serif);letter-spacing:-.025em;margin:0}
-h1 em{font-style:italic;color:var(--mut)}
-.lead{max-width:540px;margin:34px 0 40px;color:var(--mut);font-size:17px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-section{padding:clamp(48px,8vw,90px) 0 0}
-.label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);padding-bottom:18px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:12px 32px;border-top:1px solid var(--line);padding:30px 0}
-.row .meta{font-size:13px;color:var(--mut);letter-spacing:.04em}
-h2{font:400 clamp(1.7rem,3.6vw,2.4rem)/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
-.sub{font-size:13px;color:var(--mut);letter-spacing:.04em;margin:0 0 12px}
-.row p{margin:0;max-width:600px}
-.row p+p{margin-top:10px}
-.stack .row{padding:20px 0}
-.stack .row p{color:var(--mut)}
-footer{padding-top:clamp(80px,12vw,140px);padding-bottom:60px}
-.cta{font:400 clamp(2.2rem,6vw,4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 32px}
-.fine{margin-top:80px;border-top:1px solid var(--line);padding-top:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-@media (max-width:640px){.row{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){
-  .hero>*{opacity:0;transform:translateY(14px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
-  .hero>*:nth-child(2){animation-delay:.1s}.hero>*:nth-child(3){animation-delay:.2s}.hero>*:nth-child(4){animation-delay:.3s}
-  @keyframes up{to{opacity:1;transform:none}}
-}
+@media(prefers-reduced-motion:reduce){.row{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <span>Ibrahim Anas</span>
-  <button class="btn sm" id="theme" type="button" aria-label="Toggle dark mode">Dark</button>
+<div id="loader"><b>anas.</b></div>
+<nav id="nav">
+  <a class="logo" href="#top">ia.</a>
+  <ul><li><a href="#work">Projects</a></li><li><a href="#exp">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#faq">FAQ</a></li><li><a href="#faq">Contact</a></li></ul>
+  <a class="btn" href="mailto:ibrxhimanas@gmail.com">Hire me</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="mtn"></div>
+  <img class="me" src="assets/portrait.png" alt="Ibrahim Anas">
+  <div class="txt">
+    <h1><small>Hi, I'm Ibrahim Anas</small><span>Java backend developer</span></h1>
+    <p>I build REST APIs with Java, Spring Boot, JWT authentication and PostgreSQL. 12 APIs shipped at LamanoTech.</p>
+    <div class="btns"><a class="btn" href="assets/resume.pdf" download="Ibrahim-Anas-Resume.pdf">Resume / CV</a><a class="btn dark" href="https://github.com/anas-ib">GitHub</a></div>
+  </div>
 </header>
 
-<main>
-  <div class="hero">
-    <p class="eyebrow">Java Backend Developer</p>
-    <h1>Ibrahim<br><em>Anas</em></h1>
-    <p class="lead">I build production REST APIs with Java, Spring Boot and PostgreSQL — layered, secured and documented before they ever reach a frontend.</p>
-    <div class="actions">
-      <a class="btn" href="mailto:ibrxhimanas@gmail.com">Email</a>
-      <a class="btn" href="https://github.com/anas-ib" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/ibrahimanas" target="_blank" rel="noopener">LinkedIn</a>
+<section id="work">
+  <div class="proj">
+    <div class="media">Add a screenshot or video</div>
+    <div>
+      <div class="tag">Feb 2026 to present</div>
+      <h3>Qadha Tracker</h3>
+      <p>A cross-platform prayer tracking app. I own the backend end to end: layered architecture, REST contracts, the PostgreSQL schema, and Firebase Auth with JWT verification through Spring Security. Hosted on AWS.</p>
+      <div class="stack">Spring Boot · Spring Security · Firebase Auth · PostgreSQL</div>
     </div>
   </div>
-
-  <section id="work">
-    <div class="label"><span>Selected Work</span><span>03</span></div>
-    <div class="row">
-      <div class="meta">2026 — Present</div>
-      <div>
-        <h2>Qadha Tracker</h2>
-        <p class="sub">Spring Boot · Spring Security · Firebase Auth · PostgreSQL · React Native</p>
-        <p>A cross-platform prayer tracking application. I own the backend end to end: a layered Controller-Service-Repository architecture, the API contracts and the PostgreSQL schema.</p>
-        <p>Every user-specific endpoint is secured with Firebase Authentication and JWT verification through Spring Security, with persistence on Spring Data JPA and Hibernate. The React Native frontend is in development, with a public release planned on the Google Play Store and Apple App Store.</p>
-      </div>
+  <div class="proj">
+    <div class="media">Add a screenshot or video</div>
+    <div>
+      <div class="tag">Software engineer intern, LamanoTech</div>
+      <h3>12 REST APIs for auth, prayer tracking and dashboards</h3>
+      <p>Built on a Controller-Service-Repository architecture with DTOs. Schemas use composite keys and constraints to stop duplicate records. Every endpoint is documented in Swagger and checked in Postman.</p>
+      <div class="stack">Java · Spring Data JPA · Hibernate · Swagger/OpenAPI</div>
     </div>
-    <div class="row">
-      <div class="meta">Sep 2026 — Present</div>
-      <div>
-        <h2>LinkShort</h2>
-        <p class="sub">Spring Boot · Redis · PostgreSQL · In progress</p>
-        <p>A URL shortening API with Base62-encoded short codes and persistent storage in PostgreSQL. Redis caching with TTL serves hot links, token-bucket rate limiting protects the API from abuse, and click analytics (timestamp, referrer) will power per-link dashboards.</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="meta">Nov 2024</div>
-      <div>
-        <h2>Fuel Sales Automation System</h2>
-        <p class="sub">Python · OpenPyXL · Freelance, Nayara Fuels</p>
-        <p>An offline-first automation system for fuel-sales logging and Excel reporting, processing 1,000+ records.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="label"><span>Experience</span><span>01</span></div>
-    <div class="row">
-      <div class="meta">Mar 2026 — Present<br>Remote</div>
-      <div>
-        <h2>LamanoTech</h2>
-        <p class="sub">Software Engineer Intern</p>
-        <p>Built and shipped 12 production REST APIs in Java and Spring Boot, backed by PostgreSQL, across authentication, prayer-tracking and dashboard modules.</p>
-        <p>Implemented OTP-based authentication with Firebase Authentication and JWT verification, securing every user-specific endpoint.</p>
-        <p>Designed PostgreSQL schemas with composite keys and constraints to enforce data integrity and prevent duplicate records, integrated through Spring Data JPA.</p>
-        <p>Structured modules as Controller-Service-Repository with DTO-based API design, and documented and validated every endpoint with Swagger/OpenAPI and Postman before frontend integration.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack" class="stack">
-    <div class="label"><span>Stack</span><span>05</span></div>
-    <div class="row"><div class="meta">Languages</div><p>Java, Python, SQL, JavaScript</p></div>
-    <div class="row"><div class="meta">Backend</div><p>Spring Boot, Spring Security, Spring Data JPA, JDBC, REST APIs, Firebase Authentication, JWT</p></div>
-    <div class="row"><div class="meta">Databases</div><p>PostgreSQL, MySQL</p></div>
-    <div class="row"><div class="meta">Tooling</div><p>Git, GitHub, Maven, IntelliJ IDEA, VS Code, Flyway, Postman, Swagger/OpenAPI</p></div>
-    <div class="row"><div class="meta">Foundations</div><p>Data Structures &amp; Algorithms, Object-Oriented Programming, DBMS, Operating Systems, REST API Design</p></div>
-  </section>
-
-  <section id="education">
-    <div class="label"><span>Education</span><span>01</span></div>
-    <div class="row">
-      <div class="meta">2022 — 2026</div>
-      <div>
-        <h2>K.V.G College of Engineering</h2>
-        <p class="sub">Sullia, DK</p>
-        <p>Bachelor of Engineering in Computer Science. CGPA 8.5 / 10.0.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <p class="cta">Get in touch.</p>
-  <div class="actions">
-    <a class="btn" href="mailto:ibrxhimanas@gmail.com">ibrxhimanas@gmail.com</a>
-    <a class="btn" href="https://github.com/anas-ib" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="https://linkedin.com/in/ibrahimanas" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <div class="fine">© 2026 Ibrahim Anas</div>
-</footer>
+  <div class="proj">
+    <div class="media">Add a screenshot or video</div>
+    <div>
+      <div class="tag">Freelance for Nayara Fuels, Nov 2024</div>
+      <h3>Fuel Sales Automation</h3>
+      <p>An offline-first system that logs fuel sales and produces Excel reports. It processed over 1,000 records.</p>
+      <div class="stack">Python · OpenPyXL</div>
+    </div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="exp">
+    <div class="tag">Experience &amp; education</div>
+    <h2>Where I’ve been building.</h2>
+    <div class="xr"><time>Feb 2026 – Present</time><div><h3>Software Engineer Intern <span>· <a class="xl" href="https://lamanotech.com/" target="_blank" rel="noopener">LamanoTech</a> (Remote)</span></h3><p>Part of the core team building an app.</p></div></div>
+    <div class="xr"><time>Feb – May 2026</time><div><h3>Full Stack Java Internship <span>· <a class="xl" href="https://online.genesislive.in/learn" target="_blank" rel="noopener">Genplus Training</a></span></h3><p>Completed the Genplus (Genesis Training) internship programme in Full Stack Java, finishing with a score of 84 out of 100.</p></div></div>
+    <div class="xr"><time>Nov 2024</time><div><h3>Freelance Automation <span>· Nayara Fuels</span></h3><p>Built an offline-first Python system for fuel-sales logging and Excel reporting, processing 1,000+ records per run.</p></div></div>
+    <div class="xr"><time>2022 – 2026</time><div><h3>B.E. Computer Science <span>· K.V.G College of Engineering, Sullia</span></h3><p>Bachelor of Engineering in Computer Science, CGPA 8.5 / 10. Core grounding in data structures and algorithms, OOP, DBMS and operating systems.</p></div></div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Built with <em>Java, Spring Boot</em> and more.</h2>
+  <p>The languages, frameworks and tools I use to ship backend services.</p>
+  <div class="rows"><div class="row" id="r1"></div><div class="row r" id="r2"></div></div>
+</section>
+
+<div class="end" id="faq">
+  <div class="mtn"></div>
+  <div class="glass">
+    <h2>Questions, answered</h2>
+    <details open><summary>What do you do?</summary><p>I'm a Java backend developer. I build REST APIs with Spring Boot, Spring Security, JPA/Hibernate, PostgreSQL and MySQL.</p></details>
+    <details><summary>Which tools do you work with?</summary><p>Git, GitHub, Maven, IntelliJ IDEA, VS Code, Postman, Swagger/OpenAPI, JUnit and Flyway.</p></details>
+    <details><summary>What roles are you looking for?</summary><p>Junior Java developer and backend developer roles. I'm open to relocating.</p></details>
+    <details><summary>How do I reach you?</summary><p><a href="mailto:ibrxhimanas@gmail.com">Email</a><a href="https://github.com/anas-ib">GitHub</a><a href="https://linkedin.com/in/ibrahimanas">LinkedIn</a></p></details>
+  </div>
+</div>
+<footer>© 2026 Ibrahim Anas</footer>
 
 <script>
-(function(){
-  var root=document.documentElement,btn=document.getElementById('theme'),saved=null;
-  try{saved=localStorage.getItem('theme')}catch(e){}
-  var t=saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  function apply(v){root.setAttribute('data-theme',v);btn.textContent=v==='dark'?'Light':'Dark'}
-  apply(t);
-  btn.addEventListener('click',function(){
-    t=t==='dark'?'light':'dark';apply(t);
-    try{localStorage.setItem('theme',t)}catch(e){}
-  });
-})();
+const MT='<svg viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b86e0"/><stop offset=".45" stop-color="#1e2f5c"/><stop offset="1" stop-color="#0c1226"/></linearGradient></defs><path fill="url(#g)" d="M0 400V250L160 150L300 230L470 90L640 220L800 130L980 240L1150 120L1300 200L1440 150V400Z"/><path fill="#0a0f1f" d="M0 400V300L200 230L380 310L560 210L760 320L960 240L1180 330L1440 260V400Z"/></svg>';
+document.querySelectorAll('.mtn').forEach(e=>e.innerHTML=MT);
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('stuck',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+setTimeout(()=>document.getElementById('loader').classList.add('out'),1600);
+const D='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/';
+const A=[['Java','java/java-original'],['Spring Boot','spring/spring-original'],['PostgreSQL','postgresql/postgresql-original'],['MySQL','mysql/mysql-original'],['Python','python/python-original'],['Hibernate','hibernate/hibernate-original'],['Postman','postman/postman-original']];
+const B=[['Git','git/git-original'],['GitHub','github/github-original'],['Maven','maven/maven-original'],['IntelliJ','intellij/intellij-original'],['VS Code','vscode/vscode-original'],['Firebase','firebase/firebase-plain'],['Swagger','swagger/swagger-original']];
+const fill=(id,l)=>{const h=l.map(([n,p])=>`<div class="tile"><img src="${D+p}.svg" alt="" loading="lazy">${n}</div>`).join('');document.getElementById(id).innerHTML=h+h};
+fill('r1',A);fill('r2',B);
 </script>
 </body>
 </html>
